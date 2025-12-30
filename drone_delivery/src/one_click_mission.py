@@ -22,7 +22,6 @@ import time
 from typing import List, Tuple, Optional
 from dataclasses import dataclass
 
-# Add parent directory to path for imports
 sys.path.insert(0, '/home/prasun/tse/drone_delivery/src')
 
 from drone_controller import DroneController, SITLController
