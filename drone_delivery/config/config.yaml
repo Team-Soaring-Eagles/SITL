@@ -1,0 +1,79 @@
+# Drone Detection & Delivery System Configuration
+
+# =============================================================================
+# SURVEY AREA - Define 4 corners of the lawnmower pattern (GPS coordinates)
+# =============================================================================
+survey_area:
+  # Define corners in clockwise or counter-clockwise order
+  corners:
+    - lat: 28.6139  # Corner 1 (example: Delhi coordinates)
+      lon: 77.2090
+    - lat: 28.6145
+      lon: 77.2090
+    - lat: 28.6145
+      lon: 77.2100
+    - lat: 28.6139
+      lon: 77.2100
+
+# =============================================================================
+# FLIGHT PARAMETERS
+# =============================================================================
+flight:
+  altitude_m: 15.0          # Survey altitude in meters AGL
+  speed_mps: 3.0            # Flight speed in m/s
+  lane_spacing_m: 5.0       # Distance between lawnmower lanes
+  waypoint_acceptance_m: 2.0 # How close to waypoint before moving to next
+
+# =============================================================================
+# CAMERA PARAMETERS (720p camera facing straight down)
+# =============================================================================
+camera:
+  device_id: 0              # Camera device ID (usually 0 for USB camera)
+  width: 1280               # Resolution width
+  height: 720               # Resolution height
+  fps: 30                   # Frames per second
+  hfov_deg: 62.2            # Horizontal field of view in degrees (typical for 720p webcam)
+  vfov_deg: 37.4            # Vertical field of view in degrees
+
+# =============================================================================
+# OBJECT DETECTION
+# =============================================================================
+detection:
+  model_path: "models/model.onnx"  # Path to ONNX model
+  model_type: "onnx"               # "onnx" or "ncnn"
+  confidence_threshold: 0.5        # Minimum confidence to consider detection
+  nms_threshold: 0.4               # Non-max suppression threshold
+  input_size: 640                  # Model input size (typically 640 for YOLO)
+  class_names:                     # Classes your model detects
+    - "target"
+
+# =============================================================================
+# GROUND STATION COMMUNICATION
+# =============================================================================
+ground_station:
+  host: "192.168.1.100"     # Ground station IP address
+  port: 5000                # Communication port
+  protocol: "http"          # "http" or "tcp"
+  retry_attempts: 3         # Number of retry attempts if send fails
+  timeout_s: 5.0            # Connection timeout in seconds
+
+# =============================================================================
+# PIXHAWK CONNECTION
+# =============================================================================
+pixhawk:
+  # For Raspberry Pi GPIO serial:
+  connection_string: "/dev/serial0"
+  baud_rate: 57600
+  
+  # Alternative connections:
+  # USB: "/dev/ttyACM0" or "/dev/ttyUSB0"
+  # Network: "udp:127.0.0.1:14550"
+  # SITL: "tcp:127.0.0.1:5760"
+
+# =============================================================================
+# LOGGING
+# =============================================================================
+logging:
+  level: "INFO"             # DEBUG, INFO, WARNING, ERROR
+  save_detections: true     # Save detection images to disk
+  detections_dir: "detections/"
